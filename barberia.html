@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navaja y Compás · Barbería con cita por WhatsApp (ejemplo)</title>
+<meta name="description" content="Ejemplo de página para barbería: servicios con precio, galería de cortes y citas por WhatsApp. Diseño de Marco Rivera.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F2238">
+<meta property="og:title" content="Navaja y Compás · Barbería con cita"><meta property="og:description" content="Elige tu corte, el día y la hora. Ejemplo de diseño de Marco Rivera.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&h=630&q=70&auto=format&fit=crop">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#0F2238;--azul:#1B3F68;--rojo:#CB3A2A;--rojo2:#A92D20;--cielo:#DCE7EF;--blanco:#FAFCFD;--gris:#52657A;--luz:#F3B562;
+--t:"Bricolage Grotesque",system-ui,sans-serif;--x:"Instrument Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);
+--franja:repeating-linear-gradient(115deg,var(--rojo) 0 22px,#fff 22px 44px,var(--azul) 44px 66px,#fff 66px 88px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden}
+body{margin:0;background:var(--blanco);color:var(--noche);font:400 1.06rem/1.6 var(--x);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}img,svg{display:block}img{max-width:100%}
+h1,h2{font-family:var(--t);font-weight:800;letter-spacing:-.04em;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(2.4rem,6vw,4.7rem)}h3{font-family:var(--t);letter-spacing:-.02em}
+a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.w{max-width:1200px;margin:auto;padding:0 24px}section{padding:clamp(72px,10vw,132px) 0}
+.lead{font-size:1.16rem;color:var(--gris);max-width:46ch;margin-top:18px}
+:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 28px;border-radius:99px;background:var(--rojo);color:#fff;font-weight:600;text-decoration:none;border:0;transition:background .2s,transform .2s var(--ease)}
+.b:hover{background:var(--rojo2);transform:translateY(-2px)}.b:active{transform:none}
+.b.v{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(8px)}.b.v:hover{background:rgba(255,255,255,.24)}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}.js .rv.in{opacity:1;transform:none}
+/* barra de ejemplo y navegación */
+.nota{background:#000;color:#fff;font-size:.86rem;padding:8px 0;text-align:center}
+.nav{position:sticky;top:0;z-index:40;margin-bottom:-80px;color:#fff;transition:background .3s}
+.nav .w{display:flex;align-items:center;gap:28px;height:80px;transition:height .3s}.nav.on{background:var(--noche)}.nav.on .w{height:66px}
+.marca{display:flex;align-items:center;gap:12px;margin-right:auto;font:800 1.3rem/1 var(--t);letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.marca i{width:13px;height:34px;border-radius:7px;flex:none;background:repeating-linear-gradient(125deg,var(--rojo) 0 4px,#fff 4px 8px,#2F6BB0 8px 12px,#fff 12px 16px);border:2px solid #fff}
+.nav ul{display:flex;gap:26px}.nav ul a{text-decoration:none;font-weight:600;padding:10px 0;border-bottom:2px solid transparent}.nav ul a:hover{border-color:var(--luz)}
+.nav .b{min-height:44px;padding:8px 20px}
+@media(max-width:860px){.nav ul{display:none}}
+/* portada */
+.hero{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;color:#fff;background:var(--noche);overflow:hidden;padding:130px 0 64px}
+.slides,.slides img{position:absolute;inset:0;width:100%;height:100%}.slides img{object-fit:cover;opacity:0;transform:scale(1.09);transition:opacity 1.6s,transform 8s linear}.slides img.on{opacity:1;transform:none}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,20,34,.82),rgba(9,20,34,.25) 70%),linear-gradient(0deg,rgba(9,20,34,.85),transparent 55%)}
+.hero .w{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:48px;align-items:end}
+.abre{display:inline-flex;gap:10px;align-items:center;font-weight:600;margin-bottom:22px}
+.abre i{width:11px;height:11px;border-radius:50%;background:#3DDC84;animation:late 2s infinite}.abre.no i{background:var(--luz);animation:none}
+@keyframes late{0%{box-shadow:0 0 0 0 rgba(61,220,132,.7)}70%,100%{box-shadow:0 0 0 12px rgba(61,220,132,0)}}
+.hero h1{font-size:clamp(3.3rem,9vw,7.6rem);line-height:.92}
+.hero h1 span{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .04em .14em 0;margin-bottom:-.14em}.hero h1 b{display:inline-block;font-weight:800}
+.js .hero h1 b{animation:pal .9s var(--ease) both;animation-delay:calc(var(--i)*.08s + .15s)}@keyframes pal{from{transform:translateY(110%) rotate(5deg)}}
+.hero p{font-size:1.2rem;max-width:36ch;margin:24px 0 30px;color:#E4ECF3}.btns{display:flex;flex-wrap:wrap;gap:12px}
+/* cita rápida */
+.rap{background:var(--blanco);color:var(--noche);border-radius:22px;overflow:hidden}
+.rap::before{content:"";display:block;height:14px;background:var(--franja);animation:lado 6s linear infinite}@keyframes lado{to{background-position:97.1px 0}}
+.rap>div{padding:22px}.rap h3{font-size:1.45rem;margin-bottom:12px}
+.ops{display:grid;gap:8px}.ops button{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:12px 14px;border:1px solid #BCCBD8;border-radius:12px;background:none;font-weight:600;transition:.2s}
+.ops button:hover{border-color:var(--noche)}.ops button[aria-pressed=true]{background:var(--noche);color:#fff;border-color:var(--noche)}
+.rap .b{width:100%;margin-top:14px;min-height:50px}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:34px}.hero{padding-bottom:40px}.hero h1{font-size:clamp(3.2rem,15vw,5.4rem)}}
+/* cinta */
+.cinta{background:var(--rojo);color:#fff;overflow:hidden;padding:18px 0;transform:rotate(-1.2deg) scale(1.02);position:relative;z-index:2;margin:-14px 0}
+.cinta div{display:flex;width:max-content;animation:mq 34s linear infinite;font:800 1.6rem/1 var(--t);letter-spacing:-.02em}
+.cinta span{padding:0 26px;display:flex;gap:52px;align-items:center;white-space:nowrap}.cinta span::after{content:"";width:9px;height:30px;border-radius:5px;background:#fff;transform:rotate(25deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* el lugar */
+.lugar .w{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,7vw,96px);align-items:center}
+.col{position:relative;padding:0 0 90px}.col img{object-fit:cover;border-radius:18px}
+.col .a{width:78%;aspect-ratio:4/5}.col .c{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:1;border:10px solid var(--blanco)}
+.gira{position:absolute;right:4%;top:6%;width:132px;height:132px;border-radius:50%;background:var(--luz);display:grid;place-items:center}
+.gira svg{width:116px;animation:rot 18s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}.gira b{position:absolute;font:800 1.9rem/1 var(--t)}
+.pun{margin-top:30px;border-top:2px solid var(--noche)}.pun li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid #C6D3DE}.pun b{font:600 1.12rem/1.3 var(--t)}.pun span{color:var(--gris)}
+@media(max-width:860px){.lugar .w{grid-template-columns:1fr}.pun li{grid-template-columns:1fr;gap:2px}}
+/* servicios */
+.serv{background:var(--noche);color:#fff}.serv .lead{color:#B9CADA}
+.sl{margin-top:48px;border-top:1px solid #3A5272}
+.sl button{width:100%;display:grid;grid-template-columns:92px minmax(0,1fr) auto 52px;gap:26px;align-items:center;padding:20px 0;background:none;border:0;border-bottom:1px solid #3A5272;text-align:left;color:#fff;transition:padding .35s var(--ease)}
+.sl img{width:92px;height:72px;object-fit:cover;border-radius:12px;transition:transform .4s var(--ease)}
+.sl b{display:block;font:800 clamp(1.45rem,3.2vw,2.5rem)/1.05 var(--t);letter-spacing:-.035em}.sl small{color:#B9CADA;font-size:1rem}
+.sl strong{font:800 clamp(1.35rem,2.6vw,2rem) var(--t);letter-spacing:-.03em}
+.sl i{width:48px;height:48px;border:2px solid #6E88A5;border-radius:50%;display:grid;place-items:center;transition:.25s}.sl i svg{width:20px}
+.sl button:hover{padding-left:14px}.sl button:hover img{transform:rotate(-3deg) scale(1.08)}
+.sl button[aria-pressed=true] i{background:var(--rojo);border-color:var(--rojo)}.sl button[aria-pressed=true] i svg{transform:rotate(45deg)}.sl i svg{transition:transform .3s}
+@media(max-width:640px){.sl button{grid-template-columns:64px minmax(0,1fr) auto;gap:14px}.sl img{width:64px;height:64px}.sl i{display:none}.sl button[aria-pressed=true]{background:linear-gradient(90deg,transparent,rgba(203,58,42,.35))}.sl small{font-size:.92rem;display:block;line-height:1.35}}
+/* cortes */
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:36px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}.tabs button{min-height:46px;padding:8px 18px;border-radius:99px;border:1px solid #A9BCCB;background:none;font-weight:600}.tabs [aria-pressed=true]{background:var(--noche);color:#fff;border-color:var(--noche)}
+.mos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:270px;gap:14px}
+.mos figure{position:relative;border-radius:18px;overflow:hidden;background:var(--cielo)}.mos figure:nth-child(1),.mos figure:nth-child(4){grid-row:span 2}.mos figure:nth-child(3),.mos figure:nth-child(6){grid-column:span 1}
+.mos.f{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}.mos.f figure{grid-row:span 1!important}.mos.f{grid-auto-rows:380px}
+.mos img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}.mos figure:hover img{transform:scale(1.06)}
+.mos figcaption{position:absolute;inset:auto 0 0;padding:70px 18px 16px;color:#fff;background:linear-gradient(0deg,rgba(9,20,34,.88),transparent);display:flex;justify-content:space-between;align-items:end;gap:10px}
+.mos b{font:600 1.16rem/1.15 var(--t)}.mos figcaption button{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;border:0;background:#fff;color:var(--noche);font-weight:600;font-size:.92rem}
+.mos figcaption button:hover{background:var(--luz)}
+@media(max-width:860px){.mos figcaption{flex-direction:column;align-items:flex-start}.mos,.mos.f{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 12px;scrollbar-width:none}.mos::-webkit-scrollbar{display:none}.mos figure{flex:0 0 78%;height:420px;scroll-snap-align:center}}
+/* ya te toca */
+.toca{background:var(--cielo)}.toca .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(36px,7vw,90px);align-items:center}
+.espejo{background:#fff;border-radius:50%/42%;border:14px solid var(--azul);aspect-ratio:4/5;overflow:hidden;max-width:390px;width:100%;margin:auto}
+.espejo svg{width:100%;height:100%}.espejo #pelo,.espejo #lados,.espejo #barba{transition:transform .45s var(--ease),opacity .4s}
+.toca output{display:block;font:800 clamp(1.7rem,3.6vw,2.7rem)/1.08 var(--t);letter-spacing:-.035em;margin:14px 0 8px}
+.toca label{display:flex;justify-content:space-between;font-weight:600;margin-top:30px}
+input[type=range]{width:100%;height:44px;margin:4px 0 22px;appearance:none;-webkit-appearance:none;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:16px;border-radius:9px;background:var(--franja);border:2px solid var(--noche)}input[type=range]::-moz-range-track{height:14px;border-radius:9px;background:var(--franja);border:2px solid var(--noche)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-13px;border-radius:50%;background:var(--noche);border:4px solid #fff;box-shadow:0 2px 10px rgba(15,34,56,.35)}input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--noche);border:4px solid #fff}
+@media(max-width:860px){.toca .w{grid-template-columns:1fr}.espejo{max-width:260px}}
+/* cita */
+.cita .g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:clamp(32px,5vw,72px);align-items:start;margin-top:44px}
+fieldset{border:0;padding:0;margin:0 0 34px}legend{font:800 1.4rem var(--t);letter-spacing:-.02em;padding:0;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button,.hrs button{min-height:48px;padding:8px 18px;border-radius:12px;border:1px solid #A9BCCB;background:#fff;font-weight:600;transition:.18s}
+.chips button:hover,.hrs button:hover,.dias button:hover:not(:disabled){border-color:var(--noche)}
+.cita [aria-pressed=true]{background:var(--noche)!important;color:#fff;border-color:var(--noche)!important}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.dias button{padding:12px 4px;border-radius:14px;border:1px solid #A9BCCB;background:#fff;line-height:1.2;transition:.18s}.dias b{display:block;font:800 1.6rem/1.1 var(--t)}.dias small{font-size:.86rem}.dias button:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.cita input{width:100%;height:56px;padding:0 16px;border:1px solid #A9BCCB;border-radius:12px;background:#fff}
+.tk{position:sticky;top:90px;background:var(--noche);color:#fff;border-radius:22px;overflow:hidden}.tk::before{content:"";display:block;height:18px;background:var(--franja)}
+.tk>div{padding:26px}.tk h3{font-size:1.6rem;margin-bottom:14px}.tk li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #3A5272}
+.tk .cu{margin-top:16px;color:#B9CADA}.tk .cu b{display:block;color:#fff;font:600 1.2rem/1.3 var(--t)}
+.tk .to{display:flex;justify-content:space-between;align-items:end;margin:20px 0}.tk .to b{font:800 3rem/1 var(--t);letter-spacing:-.04em}
+.tk .b{width:100%}.tk p{font-size:.92rem;color:#B9CADA;margin-top:14px}
+@media(max-width:900px){.cita .g{grid-template-columns:1fr}.tk{position:static}.dias{display:flex;overflow-x:auto;margin:0 -24px;padding:0 24px 6px;scrollbar-width:none}.dias button{flex:0 0 72px}}
+/* visita */
+.vis{background:var(--azul);color:#fff}.vis .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,80px)}
+.vis table{width:100%;border-collapse:collapse;margin-top:28px}.vis td{padding:12px 0;border-bottom:1px solid #4B6E96}.vis td+td{text-align:right}.vis .hoy td{font-weight:600;color:var(--luz)}
+.map{border-radius:20px;overflow:hidden}.map svg{width:100%;height:100%;min-height:320px;object-fit:cover}
+details{border-bottom:1px solid #A9BCCB}summary{display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 1.25rem/1.3 var(--t);cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";font:400 1.9rem/1 var(--t);color:var(--rojo);transition:transform .25s}details[open] summary::after{transform:rotate(45deg)}details p{padding:0 40px 24px 0;color:var(--gris);max-width:62ch}
+.faq .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,80px)}
+@media(max-width:860px){.vis .w,.faq .w{grid-template-columns:1fr}}
+footer{position:relative;color:#fff;background:var(--noche);padding:90px 0 34px;overflow:hidden}footer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3}
+footer .w{position:relative}footer h2{font-size:clamp(3.2rem,11vw,9rem);margin-bottom:34px}
+.fin{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;margin-top:70px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font-size:.94rem;color:#D3DEE8}
+.mob{display:none}@media(max-width:860px){.mob{position:fixed;inset:auto 12px 12px;z-index:45;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--noche);color:#fff;border-radius:20px;padding:10px 10px 10px 20px;transform:translateY(140%);transition:transform .4s var(--ease);box-shadow:0 10px 30px rgba(9,20,34,.4)}.mob.on{transform:none}.mob b{font:800 1.3rem/1.1 var(--t);display:block}.mob span{font-size:.86rem;color:#B9CADA}.mob .b{min-height:50px;padding:10px 22px}footer{padding-bottom:110px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="nota"><div class="w">Ejemplo de diseño con negocio, precios y fotos de muestra. <a href="./">Ver más trabajos de Marco Rivera</a></div></div>
+<header class="nav" id="nav"><div class="w"><a class="marca" href="#ini"><i></i>Navaja y Compás</a><nav aria-label="Principal"><ul><li><a href="#servicios">Servicios</a></li><li><a href="#cortes">Cortes</a></li><li><a href="#visita">Horario</a></li></ul></nav><a class="b" href="#cita">Agendar</a></div></header>
+
+<section class="hero" id="ini">
+  <div class="slides" id="slides"></div>
+  <div class="w">
+    <div><div class="abre" id="abre"><i></i><span></span></div>
+      <h1 aria-label="Tu corte, a la hora que dijiste." id="h1"></h1>
+      <p>Eliges el servicio, el día y la hora. Llegas y te sientas, sin esperar turno.</p>
+      <div class="btns"><a class="b" href="#cita">Agendar mi cita</a><a class="b v" href="#cortes">Ver cortes</a></div></div>
+    <div class="rap"><div><h3>¿Qué te vas a hacer?</h3><div class="ops" id="ops"></div><a class="b" href="#cita">Elegir día y hora</a></div></div>
+  </div>
+</section>
+<div class="cinta" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="lugar"><div class="w">
+  <div class="col rv"><img class="a" data-u="1621645582931-d1d3e6564943" data-w="900" alt="Sillón clásico de barbero"><img class="c" data-u="1621605815971-fbc98d665033" data-w="700" alt="Máquinas, tijeras y peine de barbero">
+    <div class="gira" aria-hidden="true"><svg viewBox="0 0 120 120"><path id="ci" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" fill="none"/><text font-family="Instrument Sans,sans-serif" font-weight="600" font-size="12.5" fill="#0F2238"><textPath href="#ci" textLength="282">CORTE · BARBA · NAVAJA · TOALLA CALIENTE · </textPath></text></svg><b>N&amp;C</b></div></div>
+  <div class="rv" style="--d:.12s"><h2>Aquí nadie sale a medias.</h2><p class="lead">Antes de prender la máquina te preguntamos cómo lo quieres, cómo te peinas y cada cuánto te lo cortas. Con eso decidimos el corte.</p>
+    <ul class="pun"><li><b>Con cita</b><span>Tu lugar queda apartado y se respeta la hora.</span></li><li><b>Herramienta limpia</b><span>Navaja nueva y equipo desinfectado con cada cliente.</span></li><li><b>Sin sorpresas</b><span>Ves el total antes de confirmar.</span></li></ul></div>
+</div></section>
+
+<section class="serv" id="servicios"><div class="w"><div class="rv"><h2>Servicios y precios</h2><p class="lead">Toca los que quieras. Se van sumando a tu cita.</p></div><div class="sl rv" id="sl"></div></div></section>
+
+<section id="cortes"><div class="w"><div class="cab rv"><h2>Elige tu corte</h2><div class="tabs" id="tabs"></div></div><div class="mos rv" id="mos"></div></div></section>
+
+<section class="toca"><div class="w">
+  <div class="espejo rv"><svg viewBox="0 0 240 300" aria-hidden="true"><rect width="240" height="300" fill="#EAF1F6"/><path d="M20 300c6-50 50-66 100-66s94 16 100 66z" fill="#CB3A2A"/><path d="M96 190h48v52c-14 14-34 14-48 0z" fill="#B97F58"/>
+    <g id="lados"><path d="M58 96c-14 44-6 82 6 96 6-20 6-60 8-86zM182 96c14 44 6 82-6 96-6-20-6-60-8-86z" fill="#1E1614"/></g>
+    <ellipse cx="66" cy="148" rx="10" ry="17" fill="#C98F66"/><ellipse cx="174" cy="148" rx="10" ry="17" fill="#C98F66"/><path d="M68 112c0-66 104-66 104 0v48c0 36-28 58-52 58s-52-22-52-58z" fill="#C98F66"/>
+    <g id="barba"><path d="M68 152c2 46 26 74 52 74s50-28 52-74c-8 20-16 26-26 26-16-6-36-6-52 0-10 0-18-6-26-26z" fill="#1E1614"/></g><path d="M106 196q14 7 28 0" stroke="#D8907B" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g id="pelo"><path d="M66 122c-10-60 24-78 56-78s64 18 52 78c-8-20-16-26-26-30-20 6-46 4-60 0-10 6-18 14-22 30z" fill="#1E1614"/></g>
+    <path d="M88 134q10-6 20 0M132 134q10-6 20 0" stroke="#1E1614" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="98" cy="149" r="4.4" fill="#1E1614"/><circle cx="142" cy="149" r="4.4" fill="#1E1614"/><path d="M120 150v20h-7" stroke="#8E5B3B" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg></div>
+  <div class="rv" style="--d:.1s"><h2>¿Ya te toca?</h2><label for="sem"><span>Semanas desde tu último corte</span><span id="semn"></span></label><input type="range" id="sem" min="0" max="8" value="4"><output id="msg" for="sem"></output><p class="lead" id="msg2" style="margin:0 0 26px"></p><a class="b" href="#cita">Apartar mi lugar</a></div>
+</div></section>
+
+<section class="cita" id="cita"><div class="w"><div class="rv"><h2>Aparta tu silla</h2></div>
+  <form class="g" id="f" novalidate><div>
+    <fieldset><legend>Servicio</legend><div class="chips" id="cs"></div></fieldset>
+    <fieldset><legend>Día</legend><div class="dias" id="ds"></div></fieldset>
+    <fieldset><legend>Hora</legend><div class="hrs" id="hs"></div></fieldset>
+    <fieldset style="margin:0"><legend><label for="nom">Tu nombre</label></legend><input id="nom" autocomplete="given-name" placeholder="¿A nombre de quién?"></fieldset></div>
+   <aside class="tk"><div><h3>Tu cita</h3><ul id="tl"></ul><p class="cu" id="cu"></p><div class="to"><span id="mi"></span><b id="to"></b></div><button class="b">Enviar por WhatsApp</button><p id="av" role="status">Se abre WhatsApp con tu cita ya escrita. Como es un ejemplo, el mensaje le llega a Marco Rivera.</p></div></aside></form>
+</div></section>
+
+<section class="vis" id="visita"><div class="w"><div class="rv"><h2>Horario</h2><table id="hr"></table></div>
+  <div class="map rv" style="--d:.1s" role="img" aria-label="Espacio para el mapa del negocio"><svg viewBox="0 0 560 480" preserveAspectRatio="xMidYMid slice"><rect width="560" height="480" fill="#DCE7EF"/><path d="M-10 120H570M-10 330H570M140-10V490M400-10V490" stroke="#fff" stroke-width="34"/><path d="M-10 480L570 60" stroke="#fff" stroke-width="24"/><rect x="172" y="152" width="96" height="84" rx="8" fill="#BFD8C4"/><rect x="432" y="150" width="110" height="70" rx="8" fill="#C6D3DE"/><rect x="20" y="360" width="90" height="90" rx="8" fill="#C6D3DE"/><path d="M300 330c-42-54-56-74-56-100a56 56 0 0 1 112 0c0 26-14 46-56 100z" fill="#CB3A2A"/><circle cx="300" cy="230" r="21" fill="#fff"/><rect x="60" y="20" width="440" height="54" rx="27" fill="#0F2238"/><text x="280" y="54" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="19" fill="#fff">Aquí va el mapa real de tu negocio</text></svg></div></div></section>
+
+<section class="faq"><div class="w"><h2 class="rv">Antes de venir</h2><div class="rv"><details open><summary>¿Puedo llegar sin cita?</summary><p>Sí, te atendemos si hay una silla libre. Con cita tu lugar ya está apartado.</p></details><details><summary>¿Y si se me hace tarde?</summary><p>Avísanos por WhatsApp. Te esperamos 10 minutos o movemos tu cita a la siguiente hora libre.</p></details><details><summary>¿Atienden niños?</summary><p>Sí. El corte de niño es hasta los 12 años.</p></details><details><summary>¿Cómo puedo pagar?</summary><p>En efectivo, con tarjeta o por transferencia.</p></details></div></div></section>
+
+<footer><img data-u="1585747860715-2ba37e788b70" data-w="1800" alt=""><div class="w"><h2>Te guardamos la silla.</h2><a class="b" href="#cita">Agendar mi cita</a><div class="fin"><span>Navaja y Compás, barbería de ejemplo</span><span>Fotos de muestra de Unsplash</span><span>Diseño y desarrollo: <a href="./">Marco Rivera</a></span></div></div></footer>
+<div class="mob" id="mob"><div><b id="mt"></b><span id="ms"></span></div><a class="b" href="#cita">Agendar</a></div>
+
+<script>
+/* ===== DATOS: cambia aquí servicios, precios, horario y WhatsApp ===== */
+const WHATSAPP='525545861951';
+const SERV=[
+ {n:'Corte de cabello',d:'A máquina o tijera, con lavado',m:40,p:150,u:'1599011176306-4a96f1516d4d'},
+ {n:'Arreglo de barba',d:'Perfilado con navaja y toalla caliente',m:30,p:110,u:'1503951914875-452162b0f3f1'},
+ {n:'Corte y barba',d:'El servicio completo',m:65,p:240,u:'1647140655214-e4a2d914971f'},
+ {n:'Corte de niño',d:'Hasta 12 años',m:30,p:120,u:'1621605815971-fbc98d665033'},
+ {n:'Línea o diseño',d:'Trazo a navaja',m:15,p:60,u:'1599351431202-1e0f0137899a'}];
+const CORTES=[['Desvanecido con línea','Desvanecido Barba',4,'1599351431202-1e0f0137899a'],['Desvanecido medio','Desvanecido',0,'1593702275687-f8b402bf1fb5'],['Barba completa','Barba',1,'1503951914875-452162b0f3f1'],['Rizado con contorno','Desvanecido',0,'1567894340315-735d7c361db0'],['Clásico con barba','Clásico Barba',2,'1599011176306-4a96f1516d4d'],['Texturizado a tijera','Clásico',0,'1657105052497-f996284ffff8']];
+const HORAS=[null,[10,20],[10,20],[10,20],[10,20],[10,21],[9,21]]; // domingo a sábado
+/* ===== */
+const D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+document.documentElement.classList.add('js');
+const U=(u,w)=>`https://images.unsplash.com/photo-${u}?w=${w}&q=70&auto=format&fit=crop`,fh=h=>(h>12?h-12:h)+':00 '+(h<12?'a.m.':'p.m.');
+$$('[data-u]').forEach(i=>{i.loading='lazy';i.src=U(i.dataset.u,i.dataset.w)});
+$('#slides').innerHTML=['1585747860715-2ba37e788b70','1647140655214-e4a2d914971f','1621645582931-d1d3e6564943'].map((u,i)=>`<img src="${U(u,1800)}" alt="" class="${i?'':'on'}" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join('');
+$('#h1').innerHTML='Tu corte, a la hora que dijiste.'.split(' ').map((p,i)=>`<span aria-hidden="true"><b style="--i:${i}">${p}</b></span>`).join(' ');
+$('#mq').innerHTML=Array(2).fill(['Desvanecido','Corte clásico','Barba a navaja','Toalla caliente','Texturizado','Corte de niño'].map(t=>`<span>${t}</span>`).join('').repeat(2)).join('');
+/* estado de la cita: todo lo demás se dibuja desde aquí */
+const S={s:new Set([0]),d:0,h:null,e:''};
+const hoy=new Date(),dias=Array.from({length:7},(_,i)=>{const d=new Date(hoy);d.setDate(d.getDate()+i);return d});
+const libres=d=>{const r=HORAS[d.getDay()];if(!r)return[];const de=d.toDateString()===hoy.toDateString()?Math.max(r[0],hoy.getHours()+1):r[0];return Array.from({length:Math.max(0,r[1]-de)},(_,i)=>de+i)};
+S.d=dias.findIndex(d=>libres(d).length);S.h=libres(dias[S.d])[0];
+const mas='<i><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i>';
+$('#sl').innerHTML=SERV.map((s,i)=>`<button type="button" data-s="${i}"><img src="${U(s.u,300)}" alt="" loading="lazy"><span><b>${s.n}</b><small>${s.d}, ${s.m} min</small></span><strong>$${s.p}</strong>${mas}</button>`).join('');
+$('#ops').innerHTML=SERV.slice(0,3).map((s,i)=>`<button type="button" data-solo="${i}"><span>${s.n}</span><span>$${s.p}</span></button>`).join('');
+$('#cs').innerHTML=SERV.map((s,i)=>`<button type="button" data-s="${i}">${s.n} · $${s.p}</button>`).join('');
+$('#ds').innerHTML=dias.map((d,i)=>`<button type="button" data-d="${i}" ${libres(d).length?'':'disabled'}><small>${i?D[d.getDay()].slice(0,3):'Hoy'}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('es-MX',{month:'short'})}</small></button>`).join('');
+const cuando=()=>dias[S.d].toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+function pinta(){
+ const L=[...S.s].sort().map(i=>SERV[i]),t=L.reduce((a,s)=>a+s.p,0),m=L.reduce((a,s)=>a+s.m,0);
+ $$('[data-s]').forEach(b=>b.setAttribute('aria-pressed',S.s.has(+b.dataset.s)));
+ $$('[data-solo]').forEach(b=>b.setAttribute('aria-pressed',S.s.has(+b.dataset.solo)));
+ $$('[data-d]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===S.d));
+ $('#hs').innerHTML=libres(dias[S.d]).map(h=>`<button type="button" data-h="${h}" aria-pressed="${h===S.h}">${fh(h)}</button>`).join('');
+ $('#tl').innerHTML=L.map(s=>`<li><span>${s.n}</span><span>$${s.p}</span></li>`).join('')||'<li>Elige un servicio</li>';
+ $('#cu').innerHTML=`<b>${cuando()},<br>${fh(S.h)}</b>${S.e?'Estilo: '+S.e:''}`;
+ $('#to').textContent=$('#mt').textContent='$'+t;$('#mi').textContent=m+' min';$('#ms').textContent=L.length>1?L.length+' servicios':(L[0]?.n||'Elige un servicio');
+}
+/* corte y barba ya incluye los dos sueltos */
+const pon=i=>{if(S.s.has(i))S.s.delete(i);else{S.s.add(i);if(i===2){S.s.delete(0);S.s.delete(1)}else if(i<2)S.s.delete(2);if(S.s.has(0)&&S.s.has(1)){S.s.delete(0);S.s.delete(1);S.s.add(2)}}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.s)pon(+d.s);else if(d.solo)S.s=new Set([+d.solo]);else if(d.d){S.d=+d.d;const l=libres(dias[S.d]);if(!l.includes(S.h))S.h=l[0]}else if(d.h)S.h=+d.h;
+ else if(d.c){const c=CORTES[d.c];S.e=c[0];S.s=new Set(c[2]===4?[0,4]:[c[2]]);$('#cita').scrollIntoView()}
+ else if(d.t){tab(d.t);return}else return;
+ const foco=d.h?`[data-h="${d.h}"]`:0;pinta();if(foco)$(foco)?.focus()});
+const tab=t=>{$('#tabs').innerHTML=['Todos','Desvanecido','Clásico','Barba'].map(x=>`<button type="button" data-t="${x}" aria-pressed="${x===t}">${x}</button>`).join('');$('#mos').classList.toggle('f',t!=='Todos');
+ $('#mos').innerHTML=CORTES.map((c,i)=>t==='Todos'||c[1].includes(t)?`<figure><img src="${U(c[3],800)}" alt="${c[0]}" loading="lazy"><figcaption><b>${c[0]}</b><button type="button" data-c="${i}">Quiero este</button></figcaption></figure>`:'').join('')};
+tab('Todos');pinta();
+/* ¿ya te toca? */
+const M=[['Recién salido de la silla.','Disfrútalo. Vuelve en tres semanas.'],['Sigue impecable.','Todavía se nota la línea.'],['Aguanta bien.','Si traes desvanecido, ya empieza a perderse.'],['Ya va pidiendo retoque.','Buen momento para apartar esta semana.'],['Ya te toca.','Los lados crecieron y el corte perdió forma.'],['Te andamos esperando.','Un corte y quedas como nuevo.'],['El peine ya no ayuda.','Corte y barba, para empezar parejo.'],['¿Te lo estás dejando largo?','Si es a propósito, te lo emparejamos.'],['Ven, no preguntamos nada.','Aquí todo tiene arreglo.']];
+const sem=()=>{const v=+$('#sem').value,k=v/8;$('#semn').textContent=v;$('#msg').textContent=M[v][0];$('#msg2').textContent=M[v][1];
+ $('#pelo').setAttribute('style',`transform-origin:120px 118px;transform:scale(${.99+k*.24},${.8+k*.62})`);$('#lados').setAttribute('style',`transform-origin:120px 100px;transform:scale(${.86+k*.28},${.5+k*.75})`);$('#barba').setAttribute('style',`transform-origin:120px 160px;opacity:${Math.min(1,k*2.2)};transform:scaleY(${.92+k*.3})`)};
+$('#sem').addEventListener('input',sem);sem();
+/* horario y estado */
+const r=HORAS[hoy.getDay()],ab=r&&hoy.getHours()>=r[0]&&hoy.getHours()<r[1];
+$('#abre').classList.toggle('no',!ab);$('#abre span').textContent=ab?'Abierto ahora, hasta las '+fh(r[1]):'Cerrado ahora. Agenda en línea';
+$('#hr').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===hoy.getDay()?'hoy':''}"><td>${D[i]}</td><td>${HORAS[i]?fh(HORAS[i][0])+' a '+fh(HORAS[i][1]):'Cerrado'}</td></tr>`).join('');
+$('#f').addEventListener('submit',e=>{e.preventDefault();const n=$('#nom').value.trim();
+ if(!S.s.size){$('#av').textContent='Elige al menos un servicio.';return}if(!n){$('#av').textContent='Escribe tu nombre para apartar la cita.';$('#nom').focus();return}
+ const t=['Hola Marco, probé tu ejemplo de barbería.','','Nombre: '+n,'Servicio: '+[...S.s].sort().map(i=>SERV[i].n).join(', '),S.e&&'Estilo: '+S.e,'Día: '+cuando(),'Hora: '+fh(S.h),'Total: '+$('#to').textContent].filter((x,i)=>x||i===1).join('\n');
+ window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t),'_blank','noopener')});
+/* movimiento */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});$$('.rv').forEach(x=>io.observe(x));
+const sc=()=>{$('#nav').classList.toggle('on',scrollY>60);const c=$('#cita').getBoundingClientRect();$('#mob').classList.toggle('on',scrollY>innerHeight*.9&&!(c.top<innerHeight*.7&&c.bottom>100))};addEventListener('scroll',sc,{passive:true});sc();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let k=0;setInterval(()=>{const s=$$('#slides img');s[k].classList.remove('on');k=(k+1)%s.length;s[k].classList.add('on')},6000)}
+</script>
+</body></html>
